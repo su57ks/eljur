@@ -1,0 +1,23 @@
+{
+  "2026-12-26": {
+    "updated_at": 1735200000,
+    "objects": [
+        {
+        "lesson_number": 1,
+        "subject": "Algebra",
+        "time": "09:00-09:40",
+        "teacher": "Ivanova I. I.",
+        "room": "411",
+        "homework": "Learn smth"
+      },
+      {
+        "lesson_number": 1,
+        "subject": "Russian",
+        "time": "08:30-09:15",
+        "teacher": "Ivanov I. I.",
+        "room": "566",
+        "homework": "Make ex. 4 on p. 2"
+      }
+    ]
+  }
+}
