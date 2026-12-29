@@ -8,6 +8,7 @@ ELJUR_LOGIN = os.getenv("ELJUR_LOGIN")
 ELJUR_PASSWORD = os.getenv("ELJUR_PASSWORD")
 GROUP_CHAT_ID = int(os.getenv("GROUP_CHAT_ID"))
 SCHOOL_DOMAIN = os.getenv("SCHOOL_DOMAIN")
+STUDENT_ID = os.getenv("STUDENT_ID")
 
 ELJUR_URL = f"https://{SCHOOL_DOMAIN}.eljur.ru"
 ELJUR_LOGIN_URL = f"{ELJUR_URL}/ajaxauthorize"
