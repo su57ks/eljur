@@ -1,8 +1,10 @@
-from parser import Parser, parse
-from cache import save_multi_data
-p = Parser()
-r = p.week()
-print(r)
-print(parse(r))
-m = parse(r)
-save_multi_data(m)
+import asyncio
+from bot import run_bot
+from parser.parser import Parser
+
+async def main():
+    parser = Parser()
+    await run_bot(parser)
+
+if __name__ == "__main__":
+    asyncio.run(main())

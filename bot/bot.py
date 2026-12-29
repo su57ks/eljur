@@ -1,5 +1,5 @@
-from handlers.user import urouter
-from handlers.admin import arouter
+from bot.handlers.user import urouter
+from bot.handlers.admin import arouter
 from aiogram import Bot, Dispatcher
 from config import BOT_TOKEN
 import asyncio

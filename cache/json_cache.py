@@ -15,7 +15,7 @@ def get_data() -> dict:
     return data
 
 def get_date_data(date: str) -> dict:
-    return get_data(date)
+    return get_data()[date]
 
 def is_fresh(date: str, max_age: int = CACHE_UPDATE_INTERVAL) -> bool:
     if time() - get_date_data()[date]["updated_at"] > max_age:

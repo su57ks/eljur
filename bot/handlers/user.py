@@ -1,6 +1,7 @@
 from aiogram import Router
 from aiogram.types import Message
 from aiogram.filters import Command
+from cache.json_cache import get_date_data
 
 urouter = Router()
 
@@ -23,3 +24,10 @@ async def suggest(message: Message):
 @urouter.message(Command("me"))
 async def me(message: Message):
     await message.answer("скоро")
+
+@urouter.message(Command("tomorrow"))
+async def me(message: Message):
+    s = ""
+    for lesson in get_date_data("29-12-2026")["objects"]:
+        s += f"{lesson["lesson_number"]}. {lesson["subject"]}. {lesson["time"]} ДЗ: {lesson["homework"]}\n"
+    await message.answer(s)
