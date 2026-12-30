@@ -3,6 +3,7 @@ import logging
 from config import LOG_LEVEL, LOG_FILE_PATH
 from bot.bot import run_bot
 from parser.parser import Parser
+from cache.json_cache import create
 
 logging.basicConfig(
     level=getattr(logging, LOG_LEVEL.upper()),
@@ -15,6 +16,7 @@ logging.basicConfig(
 
 async def main():
     parser = Parser()
+    create()
     await run_bot(parser)
 
 if __name__ == "__main__":
@@ -24,4 +26,4 @@ if __name__ == "__main__":
     except KeyboardInterrupt:
         logging.info("Bot stopped by user")
     except Exception as e:
-        logging.fatal("Bot stopped because {e}")
+        logging.fatal(f"Bot stopped because {e}")

@@ -37,8 +37,11 @@ async def me(message: Message):
 
 @urouter.message(Command("date"))
 async def d(message: Message):
-    formatted_date = message.text.split(" ")[1]
-    s = f"Расписание и дз на {formatted_date}\n"
-    for lesson in get_date_data(formatted_date)["objects"]:
-        s += f"{lesson["lesson_number"]}. {lesson["subject"]}. {lesson["time"]} ДЗ: {lesson["homework"]}\n"
-    await message.answer(s)
+    try:
+        formatted_date = message.text.split(" ")[1]
+        s = f"Расписание и дз на {formatted_date}\n"
+        for lesson in get_date_data(formatted_date)["objects"]:
+            s += f"{lesson["lesson_number"]}. {lesson["subject"]}. {lesson["time"]} ДЗ: {lesson["homework"]}\n"
+        await message.answer(s)
+    except IndexError:
+        await message.answer("Пожалуйста используйте формат ДД-ММ-ГГГГ")

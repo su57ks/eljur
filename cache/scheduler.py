@@ -24,6 +24,7 @@ async def update_loop(parser: Parser, interval: int = CACHE_UPDATE_INTERVAL, ret
             delay = interval
         except asyncio.CancelledError:
             logging.info("Stop loop")
+            raise
         except Exception as e:
             logging.info(f"Update failed: {e}")
             delay = retry_interval
