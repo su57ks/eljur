@@ -1,12 +1,27 @@
 import asyncio
-from bot import run_bot
+import logging
+from config import LOG_LEVEL, LOG_FILE_PATH
+from bot.bot import run_bot
 from parser.parser import Parser
-from cache.scheduler import update_loop
+
+logging.basicConfig(
+    level=getattr(logging, LOG_LEVEL.upper()),
+    format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
+    handlers=[
+        logging.FileHandler(LOG_FILE_PATH, encoding="utf-8"),
+        logging.StreamHandler()
+    ]
+)
 
 async def main():
     parser = Parser()
-    asyncio.create_task(update_loop(parser))
     await run_bot(parser)
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    try:
+        logging.info("Start main.py")
+        asyncio.run(main())
+    except KeyboardInterrupt:
+        logging.info("Bot stopped by user")
+    except Exception as e:
+        logging.fatal("Bot stopped because {e}")
