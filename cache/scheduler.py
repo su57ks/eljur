@@ -13,6 +13,7 @@ def refresh_week(parser: Parser) -> None:
 async def update_loop(parser: Parser, interval: int = CACHE_UPDATE_INTERVAL, retry_interval: int = 60) -> None:
     while True:
         try:
+            print("run a update")
             await asyncio.to_thread(refresh_week, parser)
             delay = interval
         except Exception as e:
