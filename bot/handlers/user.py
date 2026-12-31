@@ -3,6 +3,7 @@ from aiogram.types import Message
 from aiogram.filters import Command
 from cache.json_cache import get_date_data
 from datetime import date, timedelta
+from parser.utils import validate
 
 urouter = Router()
 
@@ -30,18 +31,28 @@ async def me(message: Message):
 async def me(message: Message):
     tomorrow = date.today() + timedelta(days=1)
     formatted_date = tomorrow.strftime("%d-%m-%Y")
-    s = f"Расписание и дз на {formatted_date}"
-    for lesson in get_date_data(formatted_date)["objects"]:
-        s += f"{lesson["lesson_number"]}. {lesson["subject"]}. {lesson["time"]} ДЗ: {lesson["homework"]}\n"
+    s = f"Расписание и дз на {formatted_date}\n"
+    data = get_date_data(formatted_date)
+    if data["objects"] == []:
+        await message.answer(f"Данных на дату {formatted_date} нет")
+        return
+    for lesson in data["objects"]:
+        s += f"{lesson["lesson_number"]}. {lesson["subject"]}. {lesson["time"]} ДЗ: {lesson["homework"] if lesson["homework"] else "-"}\n"
     await message.answer(s)
+    return
 
 @urouter.message(Command("date"))
 async def d(message: Message):
-    try:
-        formatted_date = message.text.split(" ")[1]
+    formatted_date = message.text.split(" ")[1]
+    r = validate(formatted_date)
+    if r:
         s = f"Расписание и дз на {formatted_date}\n"
-        for lesson in get_date_data(formatted_date)["objects"]:
-            s += f"{lesson["lesson_number"]}. {lesson["subject"]}. {lesson["time"]} ДЗ: {lesson["homework"]}\n"
+        data = get_date_data(formatted_date)
+        if data["objects"] == []:
+            await message.answer(f"Данных на дату {formatted_date} нет")
+            return
+        for lesson in data["objects"]:
+            s += f"{lesson["lesson_number"]}. {lesson["subject"]}. {lesson["time"]} ДЗ: {lesson["homework"] if lesson["homework"] else "-"}\n"
         await message.answer(s)
-    except IndexError:
-        await message.answer("Пожалуйста используйте формат ДД-ММ-ГГГГ")
+        return
+    await message.answer("Пожалуйста используйте формат ДД-ММ-ГГГГ")

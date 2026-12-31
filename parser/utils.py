@@ -27,3 +27,14 @@ def parse(page: str) -> dict:
 
         days[f"{day_}-{month}-2026"] = {"updated_at": int(time()), "objects": lessons}
     return days
+
+def validate(date: str):
+    try:
+        day = date.split("-")[0]
+        month = date.split("-")[1]
+        year = date.split("-")[2]
+        if len(day) == 2 and 2 == len(month) and 4 == len(year):
+            return True
+    except:
+        pass
+    return False

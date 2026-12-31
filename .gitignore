@@ -44,7 +44,7 @@ logs/
 
 # Data files (не коммитим кэш и конфиги)
 data/cache.json
-data/schedule_config.json
+data/changes.json
 
 # Secrets (НИКОГДА не коммитить!)
 .env

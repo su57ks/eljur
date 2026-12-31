@@ -1,9 +1,9 @@
-from aiogram import Router
+from aiogram import Router, F
 from aiogram.types import Message, FSInputFile
 from aiogram.filters import Command
 from cache.scheduler import refresh_week
 import asyncio
-from config import GROUP_CHAT_ID, ADMIN_ID, CACHE_FILE_PATH, LOG_FILE_PATH
+from config import GROUP_CHAT_ID, ADMINS, CACHE_FILE_PATH, LOG_FILE_PATH
 from datetime import date, timedelta
 from cache.json_cache import get_date_data
 import logging
@@ -13,7 +13,7 @@ logger = logging.getLogger(__name__)
 arouter = Router()
 
 async def check_rights(message: Message):
-    if message.from_user.id != ADMIN_ID:
+    if message.from_user.id not in ADMINS:
         await message.answer("Неизвестная команда")
         logging.warning(f"No rights message {message.text} from {message.from_user.id}")
         return False
@@ -63,3 +63,7 @@ async def admin(message: Message):
     r = await check_rights(message)
     if r:
         await message.answer("Список команд админа:\n/update - принудительное обновление кэша\n/post - принудительная публикация\n/log - получение файла логов\n/cache - получение файла кэша")
+
+@arouter.message(F.text.startswith("/"))
+async def all(message: Message):
+    await message.answer("Неизвестная команда")

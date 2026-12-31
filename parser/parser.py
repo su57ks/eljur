@@ -26,7 +26,7 @@ class Parser():
     def week(self):
         try:
             r = self.session.get(f"{ELJUR_URL}/journal-app/u.{STUDENT_ID}", timeout=REQUEST_TIMEOUT)
-            if ".dnevnik-day" not in r.text:
+            if "dnevnik-day" not in r.text:
                 logging.info("Cookies expired")
                 self.login()
                 r = self.session.get(f"{ELJUR_URL}/journal-app/u.{STUDENT_ID}", timeout=REQUEST_TIMEOUT)
