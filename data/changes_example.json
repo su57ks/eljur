@@ -1,0 +1,20 @@
+[
+    {
+        "time": 1234567890,
+        "from": 1234567,
+        "date": "31-12-2026",
+        "lesson_num": 1,
+        "text": "///",
+        "checked": false
+    },
+    {
+        "time": 1234567890,
+        "from": 1234567,
+        "date": "31-12-2026",
+        "lesson_num": 1,
+        "text": "///",
+        "checked": true,
+        "checked_by": 2345678,
+        "status": "a"
+    }
+]
