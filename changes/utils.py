@@ -20,4 +20,17 @@ def save_changes(data: dict) -> None:
         dump(data, f)
 
 def add_change(data: dict) -> None:
-    save_changes(get_changes().append(data))
+    d = get_changes()
+    d.append(data)
+    save_changes(d)
+
+def get_new_id() -> int:
+    return len(get_changes()) + 1
+
+def get_change(id: int):
+    return get_changes()[id - 1]
+
+def update_change(data: dict, id: int) -> None:
+    old = get_changes()
+    old[id] = data
+    save_changes(old)

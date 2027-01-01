@@ -5,8 +5,9 @@ from cache.scheduler import refresh_week
 import asyncio
 from config import GROUP_CHAT_ID, ADMINS, CACHE_FILE_PATH, LOG_FILE_PATH
 from datetime import date, timedelta
-from cache.json_cache import get_date_data
+from cache.json_cache import get_date_data, save_date_data
 import logging
+from changes.utils import get_change, update_change
 
 logger = logging.getLogger(__name__)
 
@@ -63,6 +64,46 @@ async def admin(message: Message):
     r = await check_rights(message)
     if r:
         await message.answer("Список команд админа:\n/update - принудительное обновление кэша\n/post - принудительная публикация\n/log - получение файла логов\n/cache - получение файла кэша")
+
+@arouter.message(Command("check"))
+async def check(message: Message):
+    r = await check_rights(message)
+    if r:
+        id = int(message.text.split(" ")[1])
+        verdict = message.text.split(" ")[2]
+        change = get_change(id)
+        if change["checked"]:
+            await message.answer(f"Уже проверено {change["checked_by"]}. Вердикт: {change["verdict"]}")
+            return
+        if verdict == "s":
+            dat = change["date"]
+            num = change["lesson_num"]
+            day = get_date_data(dat)
+            day["objects"][num - 1]["homework"] = change["text"]
+            await message.bot.send_message(
+                chat_id=change["from"],
+                text=f"Ваш запрос ID {id} одобрен админом {message.from_user.id}"
+            )
+            save_date_data(dat, day)
+        elif verdict == "a":
+            dat = change["date"]
+            num = change["lesson_num"]
+            day = get_date_data(dat)
+            day["objects"][num - 1]["homework"] += change["text"]
+            await message.bot.send_message(
+                chat_id=change["from"],
+                text=f"Ваш запрос ID {id} одобрен админом {message.from_user.id}"
+            )
+            save_date_data(dat, day)
+        elif verdict == "c":
+            await message.bot.send_message(
+                chat_id=change["from"],
+                text=f"Ваш запрос ID {id} отклонен админом {message.from_user.id}"
+            )
+        change["checked"] = True
+        change["checked_by"] = message.from_user.id
+        change["verdict"] = verdict
+        update_change(change, change["id"] - 1)
 
 @arouter.message(F.text.startswith("/"))
 async def all(message: Message):

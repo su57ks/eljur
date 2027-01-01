@@ -4,6 +4,9 @@ from aiogram.filters import Command
 from cache.json_cache import get_date_data
 from datetime import date, timedelta
 from parser.utils import validate
+from changes.utils import add_change, get_new_id
+from time import time
+from config import ADMINS
 
 urouter = Router()
 
@@ -19,9 +22,26 @@ async def cmd(message: Message):
 async def help(message: Message):
     await message.answer("Вопросы/баги/предложения - @su57ks или https://github.com/su57ks/eljur/issues")
 
-@urouter.message(Command("suggest"))
+@urouter.message(Command("suggest")) # /suggest <date> <num> <text>
 async def suggest(message: Message):
-    await message.answer("скоро")
+    dat = message.text.split(" ", 3)[1]
+    num = message.text.split(" ", 3)[2]
+    text = message.text.split(" ", 3)[3]
+    cid = get_new_id()
+    add_change({
+        "time": int(time()),
+        "from": message.from_user.id,
+        "date": dat,
+        "lesson_num": int(num),
+        "text": text,
+        "checked": False,
+        "id": cid
+    })
+    for id in ADMINS:
+        await message.bot.send_message(
+                    chat_id=id,
+                    text=f"Запрос на изменение от {message.from_user.id} на {dat} урок номер {num}: {text}.\nID запроса: {cid}\n\nИспользуйте\n/check {cid} a/c/s"
+                )
 
 @urouter.message(Command("me"))
 async def me(message: Message):

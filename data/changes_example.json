@@ -5,7 +5,8 @@
         "date": "31-12-2026",
         "lesson_num": 1,
         "text": "///",
-        "checked": false
+        "checked": false, 
+        "id": 1
     },
     {
         "time": 1234567890,
@@ -15,6 +16,7 @@
         "text": "///",
         "checked": true,
         "checked_by": 2345678,
-        "status": "a"
+        "verdict": "a",
+        "id": 2
     }
 ]
